@@ -1,11 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-raiz="./">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alex Riveros | Soporte Técnico IT en Asunción</title>
-  <meta name="description" content="Servicio técnico IT en Asunción: diagnóstico, redes y WiFi, Microsoft 365, cámaras de seguridad y soporte remoto. Para empresas, comercios y particulares.">
+  <title>Soporte técnico informático en Asunción | Alex Riveros</title>
+  <meta name="description" content="Soporte técnico informático en Asunción: diagnóstico, redes y WiFi, Microsoft 365 y cámaras de seguridad para empresas, comercios y particulares.">
   <link rel="canonical" href="https://alexriver0s.github.io/">
+
+  <!-- ===== VERSIONES POR IDIOMA =====
+       Le dicen a Google que estas direcciones son la misma página en
+       otros idiomas, para que muestre a cada persona la que le sirve. -->
+  <link rel="alternate" hreflang="es" href="https://alexriver0s.github.io/">
+  <link rel="alternate" hreflang="en" href="https://alexriver0s.github.io/en/">
+  <link rel="alternate" hreflang="pt" href="https://alexriver0s.github.io/pt/">
+  <link rel="alternate" hreflang="fr" href="https://alexriver0s.github.io/fr/">
+  <link rel="alternate" hreflang="zh" href="https://alexriver0s.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://alexriver0s.github.io/">
+
   <meta name="theme-color" content="#0b1f33">
   <meta name="author" content="Alex Riveros">
 
@@ -37,7 +48,7 @@
   <meta name="twitter:description" content="Diagnóstico, redes y WiFi, Microsoft 365, cámaras de seguridad y soporte remoto. Agendá tu visita en línea.">
   <meta name="twitter:image" content="https://alexriver0s.github.io/og.png">
 
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 
   <!-- ===== DATOS ESTRUCTURADOS (schema.org) =====
        Le explican a Google QUÉ es este negocio, no solo qué dice.
@@ -47,6 +58,7 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": "https://alexriver0s.github.io/#negocio",
     "name": "Alex Riveros — Soporte Técnico IT",
     "description": "Servicio técnico IT para empresas, comercios y particulares en Asunción y Gran Asunción: diagnóstico, redes y WiFi, Microsoft 365, cámaras de seguridad y soporte remoto.",
     "url": "https://alexriver0s.github.io/",
@@ -64,7 +76,6 @@
       { "@type": "AdministrativeArea", "name": "Gran Asunción" }
     ],
     "sameAs": [ "https://www.linkedin.com/in/alex-riveros-31ab4a237" ],
-    "knowsLanguage": ["es", "gn", "pt", "en"],
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "08:00", "closes": "17:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "20:00", "closes": "21:30" }
@@ -73,13 +84,13 @@
       "@type": "OfferCatalog",
       "name": "Servicios",
       "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnóstico IT" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnóstico IT", "url": "https://alexriver0s.github.io/diagnostico-it/" },
           "priceCurrency": "PYG", "price": "200000" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soporte remoto agendado" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soporte remoto agendado", "url": "https://alexriver0s.github.io/soporte-remoto/" },
           "priceCurrency": "PYG", "price": "600000" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalación de cámaras de seguridad" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalación de cámaras de seguridad", "url": "https://alexriver0s.github.io/camaras-de-seguridad/" },
           "priceCurrency": "PYG", "price": "350000" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Visita técnica a comercios y particulares" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Visita técnica a comercios y particulares", "url": "https://alexriver0s.github.io/servicio-tecnico-computadoras/" },
           "priceCurrency": "PYG", "price": "150000" }
       ]
     }
@@ -252,7 +263,8 @@
               <p class="precio">Gs. 200.000</p>
               <p class="precio-detalle" data-i18n="diag.precioDet">Visita de hasta 2 horas · oficinas de hasta 10 equipos</p>
             </div>
-            <a href="#agenda" class="btn btn-primario btn-bloque" data-i18n="diag.cta">Agendar diagnóstico</a>
+            <a href="#cita-diagnostico-it" class="btn btn-primario btn-bloque" data-i18n="diag.cta">Agendar diagnóstico</a>
+            <a class="enlace-detalle" data-solo-es href="diagnostico-it/">Ver qué incluye el diagnóstico</a>
           </article>
 
           <article class="tarjeta">
@@ -273,7 +285,8 @@
               <p class="precio">Gs. 600.000</p>
               <p class="precio-detalle" data-i18n="rem.precioDet">Bolsa de 5 horas · se consumen por sesión</p>
             </div>
-            <a href="#agenda" class="btn btn-secundario btn-bloque" data-i18n="rem.cta">Consultar disponibilidad</a>
+            <a href="#cita-soporte-remoto" class="btn btn-secundario btn-bloque" data-i18n="rem.cta">Consultar disponibilidad</a>
+            <a class="enlace-detalle" data-solo-es href="soporte-remoto/">Ver cómo funciona el soporte remoto</a>
           </article>
 
           <article class="tarjeta">
@@ -294,7 +307,8 @@
               <p class="precio">Gs. 350.000</p>
               <p class="precio-detalle" data-i18n="cam.precioDet">Por cámara instalada y configurada</p>
             </div>
-            <a href="#agenda" class="btn btn-secundario btn-bloque" data-i18n="cam.cta">Pedir presupuesto</a>
+            <a href="#cita-llamada-de-consulta" class="btn btn-secundario btn-bloque" data-i18n="cam.cta">Pedir presupuesto</a>
+            <a class="enlace-detalle" data-solo-es href="camaras-de-seguridad/">Ver detalles de cámaras</a>
           </article>
 
         </div>
@@ -321,13 +335,12 @@
             <p class="precio-etiqueta" data-i18n="srv.desde">Desde</p>
             <p class="precio">Gs. 150.000</p>
             <p class="precio-detalle" data-i18n="part.precioDet">Visita de hasta 1 hora y media</p>
-            <a href="#agenda" class="btn btn-primario btn-bloque" data-i18n="part.cta">Agendar una visita</a>
+            <a href="#cita-visita-comercio-particular" class="btn btn-primario btn-bloque" data-i18n="part.cta">Agendar una visita</a>
+            <a class="enlace-detalle" data-solo-es href="servicio-tecnico-computadoras/">Ver servicio técnico de computadoras</a>
           </div>
         </div>
 
-        <p class="nota-servicios" data-i18n="srv.nota">
-          ¿Necesitás algo que no está en la lista? Escribime por WhatsApp.
-        </p>
+        <p class="nota-servicios" data-i18n-html="srv.nota">¿Necesitás algo que no está en la lista? <a href="https://wa.me/595976527771?text=Hola%20Alex%2C%20te%20escribo%20desde%20tu%20web." target="_blank" rel="noopener">Escribime por WhatsApp</a>.</p>
       </div>
     </section>
 
@@ -345,7 +358,7 @@
           </li>
           <li class="paso">
             <span class="paso-numero">2</span>
-            <h3 data-i18n="proc.p2t">Diagnostico</h3>
+            <h3 data-i18n="proc.p2t">Hago el diagnóstico</h3>
             <p data-i18n="proc.p2d">Relevo en sitio tus equipos, tu red y tu seguridad. Todo cambio que afecte la operación se planifica y se coordina antes de ejecutarse.</p>
           </li>
           <li class="paso">
@@ -369,15 +382,8 @@
         <div>
           <p class="seccion-kicker" data-i18n="sob.kicker">Sobre mí</p>
           <h2 class="seccion-titulo" data-i18n="sob.titulo">Con quién estás trabajando</h2>
-          <p class="sobre-texto" data-i18n="sob.p1">
-            Soy Alex Riveros, analista de soporte e infraestructura IT en Asunción. Hace más de
-            cuatro años que administro la tecnología de empresas: desde la mesa de ayuda diaria
-            hasta redes, servidores de video y entornos de Microsoft 365.
-          </p>
-          <p class="sobre-texto" data-i18n="sob.p2">
-            Curso el último año de Ingeniería Informática y cuento con certificaciones
-            oficiales de los fabricantes de los equipos que administro.
-          </p>
+          <p class="sobre-texto" data-i18n="sob.p1">Soy Alex Riveros, analista de soporte e infraestructura IT en Asunción. Hace cuatro años que doy soporte a la tecnología de empresas: mesa de ayuda, redes, videovigilancia y entornos de Microsoft 365.</p>
+          <p class="sobre-texto" data-i18n="sob.p2">Curso Ingeniería Informática y cuento con certificaciones oficiales de Fortinet, Dahua y Hikvision.</p>
           <a class="btn btn-secundario" href="https://www.linkedin.com/in/alex-riveros-31ab4a237" target="_blank" rel="noopener" data-i18n="sob.linkedin">
             Ver mi perfil en LinkedIn
           </a>
@@ -422,10 +428,10 @@
 
         <!-- Selector del tipo de cita: cada botón cambia el calendario -->
         <div class="agenda-tipos" role="group" data-i18n-aria="aria.tipos" aria-label="Tipo de cita">
-          <button class="agenda-tipo activo" data-cal="diagnostico-it" data-i18n="ag.tipo1">Diagnóstico IT · 2 h</button>
-          <button class="agenda-tipo" data-cal="visita-comercio-particular" data-i18n="ag.tipo2">Visita comercio o particular · 1,5 h</button>
-          <button class="agenda-tipo" data-cal="soporte-remoto" data-i18n="ag.tipo3">Soporte remoto · 1 h</button>
-          <button class="agenda-tipo" data-cal="llamada-de-consulta" data-i18n="ag.tipo4">Llamada de consulta · 20 min</button>
+          <button type="button" class="agenda-tipo activo" id="cita-diagnostico-it" aria-pressed="true" data-cal="diagnostico-it" data-i18n="ag.tipo1">Diagnóstico IT · 2 h</button>
+          <button type="button" class="agenda-tipo" id="cita-visita-comercio-particular" aria-pressed="false" data-cal="visita-comercio-particular" data-i18n="ag.tipo2">Visita comercio o particular · 1,5 h</button>
+          <button type="button" class="agenda-tipo" id="cita-soporte-remoto" aria-pressed="false" data-cal="soporte-remoto" data-i18n="ag.tipo3">Soporte remoto · 1 h</button>
+          <button type="button" class="agenda-tipo" id="cita-llamada-de-consulta" aria-pressed="false" data-cal="llamada-de-consulta" data-i18n="ag.tipo4">Llamada de consulta · 20 min</button>
         </div>
 
         <!-- El calendario vive dentro de un iframe: el navegador lo aísla
@@ -452,12 +458,25 @@
         <p class="pie-nombre" data-i18n="pie.nombre">Alex Riveros — Soporte Técnico IT</p>
         <p class="pie-detalle" data-i18n="pie.detalle">Asunción y Gran Asunción, Paraguay</p>
       </div>
+      <nav class="pie-enlaces" data-solo-es aria-label="Servicios">
+        <a href="diagnostico-it/">Diagnóstico informático</a>
+        <a href="soporte-remoto/">Soporte remoto y Microsoft 365</a>
+        <a href="camaras-de-seguridad/">Cámaras de seguridad</a>
+        <a href="servicio-tecnico-computadoras/">Servicio técnico de computadoras</a>
+      </nav>
       <div class="pie-contacto">
         <a href="https://wa.me/595976527771" target="_blank" rel="noopener">WhatsApp: +595 976 527 771</a>
         <a href="mailto:alex.riveros004@gmail.com">alex.riveros004@gmail.com</a>
         <a href="https://www.linkedin.com/in/alex-riveros-31ab4a237" target="_blank" rel="noopener">LinkedIn: Alex Riveros</a>
       </div>
     </div>
+    <nav class="pie-idiomas" aria-label="Idiomas">
+      <a href="./" hreflang="es" lang="es">Español</a>
+      <a href="en/" hreflang="en" lang="en">English</a>
+      <a href="pt/" hreflang="pt" lang="pt">Português</a>
+      <a href="fr/" hreflang="fr" lang="fr">Français</a>
+      <a href="zh/" hreflang="zh" lang="zh">中文</a>
+    </nav>
     <p class="pie-legal" data-i18n-html="pie.legal">© <span id="anio"></span> Alex Riveros. Todos los derechos reservados.</p>
   </footer>
 
@@ -470,7 +489,7 @@
     </svg>
   </a>
 
-  <script src="js/i18n.js?v=5"></script>
-  <script src="js/script.js?v=3"></script>
+  <script src="js/i18n.js?v=6"></script>
+  <script src="js/script.js?v=6"></script>
 </body>
 </html>

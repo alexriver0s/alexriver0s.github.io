@@ -1,9 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://alexriver0s.github.io/</loc>
-    <lastmod>2026-09-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://alexriver0s.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexriver0s.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://alexriver0s.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alexriver0s.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://alexriver0s.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexriver0s.github.io/"/>
+  </url>
+  <url>
+    <loc>https://alexriver0s.github.io/en/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://alexriver0s.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexriver0s.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://alexriver0s.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alexriver0s.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://alexriver0s.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexriver0s.github.io/"/>
+  </url>
+  <url>
+    <loc>https://alexriver0s.github.io/pt/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://alexriver0s.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexriver0s.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://alexriver0s.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alexriver0s.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://alexriver0s.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexriver0s.github.io/"/>
+  </url>
+  <url>
+    <loc>https://alexriver0s.github.io/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://alexriver0s.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexriver0s.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://alexriver0s.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alexriver0s.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://alexriver0s.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexriver0s.github.io/"/>
+  </url>
+  <url>
+    <loc>https://alexriver0s.github.io/zh/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://alexriver0s.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexriver0s.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://alexriver0s.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://alexriver0s.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://alexriver0s.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexriver0s.github.io/"/>
+  </url>
+  <url>
+    <loc>https://alexriver0s.github.io/diagnostico-it/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://alexriver0s.github.io/camaras-de-seguridad/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://alexriver0s.github.io/soporte-remoto/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://alexriver0s.github.io/servicio-tecnico-computadoras/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

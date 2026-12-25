@@ -6,8 +6,8 @@
    1. Cada texto de la web tiene en el HTML un atributo data-i18n
       con una CLAVE, por ejemplo data-i18n="hero.titulo".
    2. Acá abajo hay un diccionario por idioma: clave -> texto.
-   3. Al elegir un idioma, el script recorre el HTML, busca cada
-      clave y reemplaza el texto.
+   3. Cada página (/, /en/, /pt/...) sabe su idioma por el atributo
+      lang; el script busca cada clave y pone el texto de ese idioma.
 
    Para AGREGAR un idioma: copiás un bloque entero, cambiás el
    código de idioma y traducís los valores. Nada más.
@@ -18,8 +18,8 @@ const IDIOMAS = {
 
   /* ================= ESPAÑOL (original) ================= */
   es: {
-    'doc.title': 'Alex Riveros | Soporte Técnico IT en Asunción',
-    'doc.desc': 'Servicio técnico IT en Asunción: diagnóstico, redes y WiFi, Microsoft 365, cámaras de seguridad y soporte remoto. Para empresas, comercios y particulares.',
+    'doc.title': 'Soporte técnico informático en Asunción | Alex Riveros',
+    'doc.desc': 'Soporte técnico informático en Asunción: diagnóstico, redes y WiFi, Microsoft 365 y cámaras de seguridad para empresas, comercios y particulares.',
     'nav.servicios': 'Servicios', 'nav.proceso': 'Cómo trabajo', 'nav.sobre': 'Sobre mí', 'nav.agendar': 'Agendar',
     'aria.menu': 'Abrir menú', 'aria.idioma': 'Seleccionar idioma', 'aria.whatsapp': 'Escribir por WhatsApp',
     'hero.kicker': 'Asunción y Gran Asunción',
@@ -28,7 +28,7 @@ const IDIOMAS = {
     'hero.cta1': 'Agendar una visita', 'hero.cta2': 'Ver servicios y precios',
     'srv.kicker': 'Servicios', 'srv.titulo': 'Qué puedo resolverte',
     'srv.intro': 'Cada trabajo se cotiza con alcance definido por escrito antes de comenzar. Sabés qué incluye, cuánto cuesta y cuándo se ejecuta.',
-    'srv.desde': 'Desde', 'srv.nota': '¿Necesitás algo que no está en la lista? Escribime por WhatsApp.',
+    'srv.desde': 'Desde', 'srv.nota': '¿Necesitás algo que no está en la lista? <a href="https://wa.me/595976527771?text=Hola%20Alex%2C%20te%20escribo%20desde%20tu%20web." target="_blank" rel="noopener">Escribime por WhatsApp</a>.',
     'diag.etiqueta': 'Empezá por acá', 'diag.titulo': 'Diagnóstico IT',
     'diag.texto': 'Relevo el estado real de tu tecnología y te entrego un <strong>informe escrito</strong>: qué tenés, qué está fallando, qué riesgos corrés y en qué orden conviene resolverlo. En lenguaje claro y con prioridades definidas.',
     'diag.li1': 'Relevamiento de equipos, red y conectividad', 'diag.li2': 'Revisión de seguridad básica y respaldos',
@@ -52,12 +52,12 @@ const IDIOMAS = {
     'part.precioDet': 'Visita de hasta 1 hora y media', 'part.cta': 'Agendar una visita',
     'proc.kicker': 'El proceso', 'proc.titulo': 'Cómo trabajo',
     'proc.p1t': 'Agendás', 'proc.p1d': 'Elegís día y hora desde el calendario, o me escribís por WhatsApp. Te confirmo por correo.',
-    'proc.p2t': 'Diagnostico', 'proc.p2d': 'Relevo en sitio tus equipos, tu red y tu seguridad. Todo cambio que afecte la operación se planifica y se coordina antes de ejecutarse.',
+    'proc.p2t': 'Hago el diagnóstico', 'proc.p2d': 'Relevo en sitio tus equipos, tu red y tu seguridad. Todo cambio que afecte la operación se planifica y se coordina antes de ejecutarse.',
     'proc.p3t': 'Te entrego un plan', 'proc.p3d': 'Recibís un informe escrito con los hallazgos y el plan de acción, ordenado por prioridad y costo.',
     'proc.p4t': 'Ejecutamos', 'proc.p4d': 'Definís qué se resuelve y cuándo. Los trabajos aprobados se agendan con fecha cerrada y presupuesto firme.',
     'sob.kicker': 'Sobre mí', 'sob.titulo': 'Con quién estás trabajando',
-    'sob.p1': 'Soy Alex Riveros, analista de soporte e infraestructura IT en Asunción. Hace más de cuatro años que administro la tecnología de empresas: desde la mesa de ayuda diaria hasta redes, servidores de video y entornos de Microsoft 365.',
-    'sob.p2': 'Curso el último año de Ingeniería Informática y cuento con certificaciones oficiales de los fabricantes de los equipos que administro.',
+    'sob.p1': 'Soy Alex Riveros, analista de soporte e infraestructura IT en Asunción. Hace cuatro años que doy soporte a la tecnología de empresas: mesa de ayuda, redes, videovigilancia y entornos de Microsoft 365.',
+    'sob.p2': 'Curso Ingeniería Informática y cuento con certificaciones oficiales de Fortinet, Dahua y Hikvision.',
     'sob.linkedin': 'Ver mi perfil en LinkedIn', 'sob.certs': 'Certificaciones',
     'ag.kicker': 'Agenda', 'ag.titulo': 'Reservá tu visita',
     'ag.intro': 'Elegí el tipo de cita, después el día y la hora que te sirva. Vas a recibir la confirmación por correo con todos los datos.',
@@ -87,7 +87,7 @@ const IDIOMAS = {
     'hero.cta1': 'Ejerure peteĩ visita', 'hero.cta2': 'Ehecha tembiapo ha hepykue',
     'srv.kicker': 'Tembiapo', 'srv.titulo': 'Mba\'épa ikatu amoĩporã ndéve',
     'srv.intro': 'Opa tembiapo oñemoĩ presupuesto-pe kuatiáre oñepyrũ mboyve. Reikuaáta mba\'épa oike, mboýpa hepy ha araka\'épa ojejapóta.',
-    'srv.desde': 'Guive', 'srv.nota': 'Reikotevẽpa ambue mba\'e ndaipóriva ko listápe? Ehai chéve WhatsApp rupive.',
+    'srv.desde': 'Guive', 'srv.nota': 'Reikotevẽpa ambue mba\'e ndaipóriva ko listápe? <a href="https://wa.me/595976527771?text=Hola%20Alex%2C%20te%20escribo%20desde%20tu%20web." target="_blank" rel="noopener">Ehai chéve WhatsApp rupive</a>.',
     'diag.etiqueta': 'Eñepyrũ ko\'ápe', 'diag.titulo': 'Diagnóstico IT',
     'diag.texto': 'Ahecha mba\'éichapa oĩ añetehápe nde tecnología ha ame\'ẽ ndéve peteĩ <strong>informe kuatiáre</strong>: mba\'épa rereko, mba\'épa ndoikoporãi, mba\'e riesgo-pa rerekova ha mba\'e ordenpa iporãve emoĩporã. Ñe\'ẽ hesakãvape ha prioridad-kuéra ndive.',
     'diag.li1': 'Máquina, red ha conectividad rehegua relevamiento', 'diag.li2': 'Seguridad básica ha respaldo jehechajey',
@@ -116,7 +116,7 @@ const IDIOMAS = {
     'proc.p4t': 'Jajapo', 'proc.p4d': 'Nde ere mba\'épa ojejapóta ha araka\'e. Tembiapo oñemoneĩva oñemoĩ ára hatã ha presupuesto hatã ndive.',
     'sob.kicker': 'Che rehegua', 'sob.titulo': 'Máva ndive remba\'apo',
     'sob.p1': 'Che ha\'e Alex Riveros, analista de soporte ha infraestructura IT Paraguaýpe. Irundy ary rasami che amoñangareko empresa-kuéra tecnología: mesa de ayuda ko\'ẽreígui red, servidor de video ha Microsoft 365 peve.',
-    'sob.p2': 'Aike che ary paha Ingeniería Informática-pe ha areko certificación oficial umi fabricante che amoñangarekóva equipo-gui.',
+    'sob.p2': 'Astudia Ingeniería Informática ha areko certificación oficial Fortinet, Dahua ha Hikvision-gui.',
     'sob.linkedin': 'Ehecha che perfil LinkedIn-pe', 'sob.certs': 'Certificación',
     'ag.kicker': 'Ára', 'ag.titulo': 'Ejerure nde visita',
     'ag.intro': 'Eiporavo mba\'eichagua cita, upéi ára ha aravo ndéve iporãva. Rehupytýta confirmación correo rupive opa marandu ndive.',
@@ -132,8 +132,8 @@ const IDIOMAS = {
 
   /* ================= ENGLISH ================= */
   en: {
-    'doc.title': 'Alex Riveros | IT Support Services in Asunción',
-    'doc.desc': 'IT support in Asunción and Greater Asunción: assessments, networking and WiFi, Microsoft 365, security cameras and remote support. For companies, retail businesses and individuals.',
+    'doc.title': 'IT Support in Asunción, Paraguay | Alex Riveros',
+    'doc.desc': 'IT support in Asunción, Paraguay: assessments, networking and WiFi, Microsoft 365, security cameras and remote support for businesses and individuals.',
     'nav.servicios': 'Services', 'nav.proceso': 'How I work', 'nav.sobre': 'About', 'nav.agendar': 'Book',
     'aria.menu': 'Open menu', 'aria.idioma': 'Select language', 'aria.whatsapp': 'Message on WhatsApp',
     'hero.kicker': 'Asunción and Greater Asunción',
@@ -142,7 +142,7 @@ const IDIOMAS = {
     'hero.cta1': 'Book a visit', 'hero.cta2': 'View services and pricing',
     'srv.kicker': 'Services', 'srv.titulo': 'What I can solve for you',
     'srv.intro': 'Every job is quoted with a written scope before work begins. You know what is included, what it costs and when it will be done.',
-    'srv.desde': 'From', 'srv.nota': 'Need something that is not on this list? Message me on WhatsApp.',
+    'srv.desde': 'From', 'srv.nota': 'Need something that is not on this list? <a href="https://wa.me/595976527771?text=Hola%20Alex%2C%20te%20escribo%20desde%20tu%20web." target="_blank" rel="noopener">Message me on WhatsApp</a>.',
     'diag.etiqueta': 'Start here', 'diag.titulo': 'IT Assessment',
     'diag.texto': 'I assess the real state of your technology and deliver a <strong>written report</strong>: what you have, what is failing, what risks you are exposed to and the order in which it should be addressed. In plain language, with clear priorities.',
     'diag.li1': 'Inventory of equipment, network and connectivity', 'diag.li2': 'Review of basic security and backups',
@@ -170,8 +170,8 @@ const IDIOMAS = {
     'proc.p3t': 'You get a plan', 'proc.p3d': 'You receive a written report with the findings and an action plan, ordered by priority and cost.',
     'proc.p4t': 'We execute', 'proc.p4d': 'You decide what gets resolved and when. Approved work is scheduled with a fixed date and a firm quote.',
     'sob.kicker': 'About', 'sob.titulo': 'Who you are working with',
-    'sob.p1': 'I am Alex Riveros, an IT support and infrastructure analyst based in Asunción. For over four years I have managed business technology: from the daily help desk to networks, video servers and Microsoft 365 environments.',
-    'sob.p2': 'I am in my final year of Computer Engineering and hold official certifications from the manufacturers of the equipment I administer.',
+    'sob.p1': 'I am Alex Riveros, an IT support and infrastructure analyst based in Asunción. For four years I have supported business technology: help desk, networks, video surveillance and Microsoft 365 environments.',
+    'sob.p2': 'I am studying Computer Engineering and hold official certifications from Fortinet, Dahua and Hikvision.',
     'sob.linkedin': 'View my LinkedIn profile', 'sob.certs': 'Certifications',
     'ag.kicker': 'Booking', 'ag.titulo': 'Book your visit',
     'ag.intro': 'Pick the type of appointment, then the day and time that suits you. You will receive a confirmation by email with all the details.',
@@ -187,8 +187,8 @@ const IDIOMAS = {
 
   /* ================= PORTUGUÊS ================= */
   pt: {
-    'doc.title': 'Alex Riveros | Suporte Técnico de TI em Assunção',
-    'doc.desc': 'Suporte técnico de TI em Assunção e Grande Assunção: diagnóstico, redes e WiFi, Microsoft 365, câmeras de segurança e suporte remoto. Para empresas, comércios e particulares.',
+    'doc.title': 'Suporte técnico de TI em Assunção, Paraguai | Alex Riveros',
+    'doc.desc': 'Suporte técnico de TI em Assunção, Paraguai: diagnóstico, redes e WiFi, Microsoft 365, câmeras de segurança e suporte remoto para empresas e particulares.',
     'nav.servicios': 'Serviços', 'nav.proceso': 'Como trabalho', 'nav.sobre': 'Sobre mim', 'nav.agendar': 'Agendar',
     'aria.menu': 'Abrir menu', 'aria.idioma': 'Selecionar idioma', 'aria.whatsapp': 'Falar pelo WhatsApp',
     'hero.kicker': 'Assunção e Grande Assunção',
@@ -197,7 +197,7 @@ const IDIOMAS = {
     'hero.cta1': 'Agendar uma visita', 'hero.cta2': 'Ver serviços e preços',
     'srv.kicker': 'Serviços', 'srv.titulo': 'O que posso resolver para você',
     'srv.intro': 'Cada trabalho é orçado com escopo definido por escrito antes de começar. Você sabe o que inclui, quanto custa e quando será executado.',
-    'srv.desde': 'A partir de', 'srv.nota': 'Precisa de algo que não está na lista? Me escreva pelo WhatsApp.',
+    'srv.desde': 'A partir de', 'srv.nota': 'Precisa de algo que não está na lista? <a href="https://wa.me/595976527771?text=Hola%20Alex%2C%20te%20escribo%20desde%20tu%20web." target="_blank" rel="noopener">Me escreva pelo WhatsApp</a>.',
     'diag.etiqueta': 'Comece por aqui', 'diag.titulo': 'Diagnóstico de TI',
     'diag.texto': 'Levanto o estado real da sua tecnologia e entrego um <strong>relatório por escrito</strong>: o que você tem, o que está falhando, quais riscos corre e em que ordem convém resolver. Em linguagem clara e com prioridades definidas.',
     'diag.li1': 'Levantamento de equipamentos, rede e conectividade', 'diag.li2': 'Revisão de segurança básica e backups',
@@ -225,8 +225,8 @@ const IDIOMAS = {
     'proc.p3t': 'Entrego um plano', 'proc.p3d': 'Você recebe um relatório por escrito com os achados e o plano de ação, ordenado por prioridade e custo.',
     'proc.p4t': 'Executamos', 'proc.p4d': 'Você define o que será resolvido e quando. Os trabalhos aprovados são agendados com data fechada e orçamento firme.',
     'sob.kicker': 'Sobre mim', 'sob.titulo': 'Com quem você está trabalhando',
-    'sob.p1': 'Sou Alex Riveros, analista de suporte e infraestrutura de TI em Assunção. Há mais de quatro anos administro a tecnologia de empresas: do help desk diário a redes, servidores de vídeo e ambientes Microsoft 365.',
-    'sob.p2': 'Curso o último ano de Engenharia da Computação e possuo certificações oficiais dos fabricantes dos equipamentos que administro.',
+    'sob.p1': 'Sou Alex Riveros, analista de suporte e infraestrutura de TI em Assunção. Há quatro anos dou suporte à tecnologia de empresas: help desk, redes, videomonitoramento e ambientes Microsoft 365.',
+    'sob.p2': 'Curso Engenharia da Computação e possuo certificações oficiais da Fortinet, Dahua e Hikvision.',
     'sob.linkedin': 'Ver meu perfil no LinkedIn', 'sob.certs': 'Certificações',
     'ag.kicker': 'Agenda', 'ag.titulo': 'Agende sua visita',
     'ag.intro': 'Escolha o tipo de atendimento e depois o dia e o horário que funcionar para você. Você receberá a confirmação por e-mail com todos os dados.',
@@ -242,8 +242,8 @@ const IDIOMAS = {
 
   /* ================= FRANÇAIS ================= */
   fr: {
-    'doc.title': 'Alex Riveros | Support Technique Informatique à Asuncion',
-    'doc.desc': 'Support informatique à Asuncion et dans le Grand Asuncion : diagnostic, réseaux et WiFi, Microsoft 365, caméras de sécurité et assistance à distance. Pour entreprises, commerces et particuliers.',
+    'doc.title': 'Support informatique à Asuncion, Paraguay | Alex Riveros',
+    'doc.desc': 'Support informatique à Asuncion, Paraguay : audit, réseaux et WiFi, Microsoft 365, caméras de sécurité et assistance à distance, entreprises et particuliers.',
     'nav.servicios': 'Services', 'nav.proceso': 'Ma méthode', 'nav.sobre': 'À propos', 'nav.agendar': 'Réserver',
     'aria.menu': 'Ouvrir le menu', 'aria.idioma': 'Choisir la langue', 'aria.whatsapp': 'Écrire sur WhatsApp',
     'hero.kicker': 'Asuncion et Grand Asuncion',
@@ -252,7 +252,7 @@ const IDIOMAS = {
     'hero.cta1': 'Réserver une intervention', 'hero.cta2': 'Voir les services et les tarifs',
     'srv.kicker': 'Services', 'srv.titulo': 'Ce que je peux résoudre pour vous',
     'srv.intro': 'Chaque intervention est chiffrée avec un périmètre défini par écrit avant de commencer. Vous savez ce qui est inclus, ce que cela coûte et quand ce sera réalisé.',
-    'srv.desde': 'À partir de', 'srv.nota': 'Vous avez besoin de quelque chose qui n\'est pas dans la liste ? Écrivez-moi sur WhatsApp.',
+    'srv.desde': 'À partir de', 'srv.nota': 'Vous avez besoin de quelque chose qui n\'est pas dans la liste ? <a href="https://wa.me/595976527771?text=Hola%20Alex%2C%20te%20escribo%20desde%20tu%20web." target="_blank" rel="noopener">Écrivez-moi sur WhatsApp</a>.',
     'diag.etiqueta': 'Commencez ici', 'diag.titulo': 'Audit informatique',
     'diag.texto': 'Je relève l\'état réel de votre informatique et je vous remets un <strong>rapport écrit</strong> : ce que vous avez, ce qui dysfonctionne, les risques encourus et dans quel ordre il convient d\'y remédier. En langage clair et avec des priorités définies.',
     'diag.li1': 'Inventaire du matériel, du réseau et de la connectivité', 'diag.li2': 'Revue de la sécurité de base et des sauvegardes',
@@ -280,8 +280,8 @@ const IDIOMAS = {
     'proc.p3t': 'Je vous remets un plan', 'proc.p3d': 'Vous recevez un rapport écrit avec les constats et le plan d\'action, classé par priorité et par coût.',
     'proc.p4t': 'Nous exécutons', 'proc.p4d': 'Vous décidez ce qui est résolu et quand. Les travaux validés sont planifiés à date ferme et à devis ferme.',
     'sob.kicker': 'À propos', 'sob.titulo': 'Avec qui vous travaillez',
-    'sob.p1': 'Je suis Alex Riveros, analyste support et infrastructure informatique à Asuncion. Depuis plus de quatre ans, j\'administre l\'informatique d\'entreprises : du support quotidien aux réseaux, serveurs vidéo et environnements Microsoft 365.',
-    'sob.p2': 'Je suis en dernière année de génie informatique et je détiens les certifications officielles des fabricants des équipements que j\'administre.',
+    'sob.p1': 'Je suis Alex Riveros, analyste support et infrastructure informatique à Asuncion. Depuis quatre ans, j\'assure le support informatique d\'entreprises : assistance aux utilisateurs, réseaux, vidéosurveillance et environnements Microsoft 365.',
+    'sob.p2': 'J\'étudie le génie informatique et je détiens des certifications officielles de Fortinet, Dahua et Hikvision.',
     'sob.linkedin': 'Voir mon profil LinkedIn', 'sob.certs': 'Certifications',
     'ag.kicker': 'Rendez-vous', 'ag.titulo': 'Réservez votre intervention',
     'ag.intro': 'Choisissez le type de rendez-vous, puis le jour et l\'heure qui vous conviennent. Vous recevrez une confirmation par courriel avec toutes les informations.',
@@ -297,8 +297,8 @@ const IDIOMAS = {
 
   /* ================= 中文（简体） ================= */
   zh: {
-    'doc.title': 'Alex Riveros | 亚松森 IT 技术支持服务',
-    'doc.desc': '亚松森及大亚松森地区的 IT 技术支持：系统检测、网络与 WiFi、Microsoft 365、安防监控摄像头及远程支持。服务对象包括企业、商铺和个人。',
+    'doc.title': '巴拉圭亚松森 IT 技术支持 | Alex Riveros',
+    'doc.desc': '巴拉圭亚松森 IT 技术支持：系统检测、网络与 WiFi、Microsoft 365、安防监控摄像头及远程支持，服务企业、商铺和个人客户。',
     'nav.servicios': '服务项目', 'nav.proceso': '工作流程', 'nav.sobre': '关于我', 'nav.agendar': '预约',
     'aria.menu': '打开菜单', 'aria.idioma': '选择语言', 'aria.whatsapp': '通过 WhatsApp 联系',
     'hero.kicker': '亚松森及大亚松森地区',
@@ -307,7 +307,7 @@ const IDIOMAS = {
     'hero.cta1': '预约上门服务', 'hero.cta2': '查看服务与价格',
     'srv.kicker': '服务项目', 'srv.titulo': '我能为您解决什么',
     'srv.intro': '每项工作在开始前都会以书面形式确定服务范围并提供报价。您清楚知道包含哪些内容、费用多少以及何时执行。',
-    'srv.desde': '起价', 'srv.nota': '需要列表之外的服务？请通过 WhatsApp 联系我。',
+    'srv.desde': '起价', 'srv.nota': '需要列表之外的服务？<a href="https://wa.me/595976527771?text=Hola%20Alex%2C%20te%20escribo%20desde%20tu%20web." target="_blank" rel="noopener">请通过 WhatsApp 联系我</a>。',
     'diag.etiqueta': '从这里开始', 'diag.titulo': 'IT 系统检测',
     'diag.texto': '我会实地评估您信息系统的真实状况，并提交一份<strong>书面报告</strong>：您现有哪些设备、哪些出现故障、面临哪些风险，以及应按什么顺序处理。语言通俗易懂，并明确标注优先级。',
     'diag.li1': '设备、网络与连接状况盘点', 'diag.li2': '基础安全与数据备份检查',
@@ -335,8 +335,8 @@ const IDIOMAS = {
     'proc.p3t': '交付方案', 'proc.p3d': '您将收到一份书面报告，包含检测结果与行动方案，按优先级和费用排序。',
     'proc.p4t': '执行实施', 'proc.p4d': '由您决定处理哪些项目以及何时处理。已确认的工作将安排确定日期，并提供固定报价。',
     'sob.kicker': '关于我', 'sob.titulo': '为您服务的是谁',
-    'sob.p1': '我是 Alex Riveros，亚松森的 IT 支持与基础设施分析师。四年多来，我一直负责企业信息技术的运维管理：从日常服务台到网络、视频服务器和 Microsoft 365 环境。',
-    'sob.p2': '我目前就读计算机工程专业最后一年，并持有所运维设备原厂颁发的官方认证。',
+    'sob.p1': '我是 Alex Riveros，亚松森的 IT 支持与基础设施分析师。四年来，我一直为企业提供信息技术支持：服务台、网络、视频监控和 Microsoft 365 环境。',
+    'sob.p2': '我目前就读计算机工程专业，并持有 Fortinet、Dahua 和 Hikvision 的官方认证。',
     'sob.linkedin': '查看我的领英主页', 'sob.certs': '专业认证',
     'ag.kicker': '预约', 'ag.titulo': '预约您的服务',
     'ag.intro': '先选择服务类型，再选择适合您的日期和时间。您将收到包含全部信息的邮件确认。',
@@ -355,7 +355,6 @@ const IDIOMAS = {
    MOTOR DE TRADUCCIÓN
    ============================================================ */
 const IDIOMA_POR_DEFECTO = 'es';
-const CLAVE_GUARDADA = 'idiomaPreferido';
 
 function aplicarIdioma(codigo) {
   const t = IDIOMAS[codigo] || IDIOMAS[IDIOMA_POR_DEFECTO];
@@ -391,29 +390,25 @@ function aplicarIdioma(codigo) {
   // vuelve a escribir cada vez que se cambia de idioma.
   const anio = document.getElementById('anio');
   if (anio) anio.textContent = new Date().getFullYear();
-
-  try { localStorage.setItem(CLAVE_GUARDADA, codigo); } catch (e) { /* modo privado */ }
 }
 
-function idiomaInicial() {
-  // 1) El que el visitante eligió la vez anterior
-  try {
-    const guardado = localStorage.getItem(CLAVE_GUARDADA);
-    if (guardado && IDIOMAS[guardado]) return guardado;
-  } catch (e) { /* localStorage bloqueado */ }
-
-  // 2) El idioma configurado en su navegador
-  const navegador = (navigator.language || '').slice(0, 2).toLowerCase();
-  if (IDIOMAS[navegador]) return navegador;
-
-  // 3) Español
-  return IDIOMA_POR_DEFECTO;
+/* Cada idioma tiene su propia dirección: / (español), /en/, /pt/, /fr/,
+   /zh/ y /gn/. El idioma lo decide la DIRECCIÓN, nunca el navegador del
+   visitante: Google entra sin indicar idioma, y si la página cambiara
+   sola podría guardarla en inglés en vez de en español. */
+function direccionDe(codigo) {
+  const raiz = document.documentElement.dataset.raiz || './';
+  const carpeta = codigo === IDIOMA_POR_DEFECTO ? '' : codigo + '/';
+  const archivo = location.protocol === 'file:' ? 'index.html' : '';
+  return raiz + carpeta + archivo;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   const selector = document.getElementById('selectorIdioma');
-  const inicial = idiomaInicial();
-  selector.value = inicial;
-  aplicarIdioma(inicial);
-  selector.addEventListener('change', (e) => aplicarIdioma(e.target.value));
+  const actual = document.documentElement.lang;
+  aplicarIdioma(actual);
+  selector.value = actual;
+  selector.addEventListener('change', (e) => { location.href = direccionDe(e.target.value); });
+  // Al volver con "atrás", el selector debe mostrar el idioma de esta página
+  window.addEventListener('pageshow', () => { selector.value = actual; });
 });

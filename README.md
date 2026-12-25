@@ -8,7 +8,14 @@ Sitio web de servicios de soporte técnico IT.
 ## 1. Qué hay en cada archivo
 
 ```
-index.html                 El CONTENIDO y la estructura de la página
+index.html                 La PORTADA en español: contenido y estructura
+diagnostico-it/            \
+camaras-de-seguridad/       | Una página por servicio, para que Google
+soporte-remoto/             | muestre la que coincide con cada búsqueda
+servicio-tecnico-computadoras/  /
+en/ pt/ fr/ zh/ gn/        La portada en otros idiomas (GENERADAS, no editar)
+herramientas/              El programa que genera esas portadas
+404.html                   Lo que se ve si alguien entra a un enlace roto
 css/style.css              El ASPECTO: colores, tamaños, diseño responsive
 js/i18n.js                 Las TRADUCCIONES a los 6 idiomas
 js/script.js               El COMPORTAMIENTO: menú, año, selector de citas
@@ -43,22 +50,33 @@ resultado en el navegador. No hace falta hacer commit para ver cómo quedó.
 
 ### Cambiar un precio
 
-Están en DOS lugares y hay que tocar los dos:
+Hay que tocarlo en estos lugares:
 
-1. `index.html` → buscá `class="precio"` (hay 4)
-2. `js/i18n.js` → los precios NO se traducen, pero sí el detalle
-   (`diag.precioDet`, `rem.precioDet`, etc.) en los 6 idiomas
-
-Además: actualizá el precio en el bloque de datos estructurados
-(`application/ld+json`) al final del `<head>` de `index.html`.
+1. `index.html` → `class="precio"` (hay 4) y el bloque `application/ld+json`
+2. La página de ese servicio → `class="precio"` y `"price"` en su `ld+json`
+3. Si cambia el detalle ("Visita de hasta 2 horas..."), también en
+   `js/i18n.js` (`diag.precioDet`, `rem.precioDet`, etc.) en los 6 idiomas
+4. Volver a generar los idiomas (ver abajo)
 
 ### Cambiar un texto
 
-El español está en `index.html`. Pero el motor de idiomas lo REESCRIBE al
-cargar, así que el cambio real va en `js/i18n.js`, en los **6 idiomas**:
-`es`, `gn`, `en`, `pt`, `fr`, `zh`.
+- **Portada:** en `js/i18n.js`, en los 6 idiomas (`es`, `gn`, `en`, `pt`,
+  `fr`, `zh`), y el español también en `index.html`. Si cambiás solo el HTML
+  vas a seguir viendo el texto viejo, porque i18n.js lo reescribe al cargar.
+- **Páginas de servicio:** directo en su `index.html`. Están solo en español.
 
-Si cambiás solo el HTML, vas a ver el texto viejo igual.
+### Volver a generar las portadas en otros idiomas
+
+Después de cambiar `index.html` o `js/i18n.js`:
+
+```powershell
+python herramientas/generar_idiomas.py
+```
+
+Necesita Python instalado (python.org). Actualiza `en/`, `pt/`, `fr/`, `zh/`
+y `gn/`. El guaraní lleva `noindex` (Google no lo muestra) hasta que lo revise
+un hablante nativo; cuando esté revisado, sacá `"gn"` de `SIN_INDEXAR` en ese
+archivo y volvé a generarlo.
 
 ### Cambiar un color
 
@@ -105,12 +123,12 @@ y "no pasa nada", **primero sospechá de la caché, no del código**.
 Por eso los archivos se cargan así:
 
 ```html
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 ```
 
-**Cada vez que hagas un cambio importante, subí ese número** (`v=6`, `v=7`...)
-en las tres líneas del final del `<head>` y del final del `<body>`.
-Eso obliga a todos los navegadores a bajar la versión nueva.
+**Cada vez que cambies el CSS o el JS, subí ese número** (`v=7`, `v=8`...) en
+`index.html`, en las 4 páginas de servicio y en `404.html`, y volvé a generar
+los idiomas. Eso obliga a los navegadores a bajar la versión nueva.
 
 Para probar vos mismo sin caché: modo incógnito, o agregá `?x=1` a la URL.
 
@@ -151,12 +169,26 @@ Cada tanto, o después de un cambio grande:
 | Vista previa al compartir | Post Inspector de LinkedIn |
 | Que la agenda bloquee bien | Reservá una cita de prueba y después cancelala |
 
-Última auditoría: **0 violaciones WCAG 2.1 AA**, carga en ~660 ms, 20 KB
-transferidos.
+Última auditoría (22/12/2026): 11 páginas, 0 violaciones WCAG 2.1 AA
+detectadas por axe-core, y contraste de la portada medido aparte (axe no puede
+evaluar textos sobre degradados).
 
 ---
 
-## 7. Si algo se rompe
+## 7. Que Google te encuentre
+
+1. **Google Search Console** (https://search.google.com/search-console):
+   agregá `https://alexriver0s.github.io/` como "Prefijo de URL", verificá con
+   la etiqueta HTML (se pega en el `<head>` de `index.html`) y enviá
+   `sitemap.xml`. Muestra qué busca la gente antes de llegar a la web.
+2. **Perfil de Empresa en Google** (https://business.google.com): es lo que
+   aparece en el mapa. Elegí "voy a donde está el cliente" y ocultá la
+   dirección de tu casa. El nombre va sin palabras clave agregadas.
+3. Si sumás una página, agregala a `sitemap.xml` y enlazala desde la portada.
+
+---
+
+## 8. Si algo se rompe
 
 Git guarda todas las versiones. Para volver atrás:
 
