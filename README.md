@@ -9,9 +9,8 @@ Sitio web de servicios de soporte técnico IT.
 
 ```
 index.html                 La PORTADA en español: contenido y estructura
-diagnostico-it/            \  Una página por servicio, para que Google
-soporte-remoto/             | muestre la que coincide con cada búsqueda
-servicio-tecnico-computadoras/  /
+diagnostico-it/             Una página por servicio, para que Google
+soporte-remoto/             muestre la que coincide con cada búsqueda
 en/ pt/ fr/ zh/ gn/        La portada en otros idiomas (GENERADAS, no editar)
 herramientas/              El programa que genera esas portadas
 404.html                   Lo que se ve si alguien entra a un enlace roto
@@ -52,7 +51,7 @@ resultado en el navegador. No hace falta hacer commit para ver cómo quedó.
 
 Hay que tocarlo en estos lugares:
 
-1. `index.html` → `class="precio"` (hay 3) y el bloque `application/ld+json`
+1. `index.html` → `class="precio"` (hay 2) y el bloque `application/ld+json`
 2. La página de ese servicio → `class="precio"` y `"price"` en su `ld+json`
 3. Si cambia el detalle ("Visita de hasta 2 horas..."), también en
    `js/i18n.js` (`diag.precioDet`, `rem.precioDet`, etc.) en los 6 idiomas
@@ -77,6 +76,19 @@ Necesita Python instalado (python.org). Actualiza `en/`, `pt/`, `fr/`, `zh/`
 y `gn/`. El guaraní lleva `noindex` (Google no lo muestra) hasta que lo revise
 un hablante nativo; cuando esté revisado, sacá `"gn"` de `SIN_INDEXAR` en ese
 archivo y volvé a generarlo.
+
+### Volver a ofrecer visitas de reparación (en pausa desde el 25/12/2026)
+
+La tarjeta "Comercios y particulares", su página y su botón en la agenda se
+sacaron en un solo commit. Para que vuelvan, buscá su código y revertilo:
+
+```powershell
+git log --oneline --grep="Pausar las visitas de reparacion"
+git revert CODIGO
+git push
+```
+
+Después subí el número de `?v=` y, en Cal.com, volvé a mostrar la visita.
 
 ### Cambiar un color
 
@@ -123,11 +135,11 @@ y "no pasa nada", **primero sospechá de la caché, no del código**.
 Por eso los archivos se cargan así:
 
 ```html
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 ```
 
-**Cada vez que cambies el CSS o el JS, subí ese número** (`v=8`, `v=9`...) en
-`index.html`, en las 3 páginas de servicio y en `404.html`, y volvé a generar
+**Cada vez que cambies el CSS o el JS, subí ese número** (`v=9`, `v=10`...) en
+`index.html`, en las 2 páginas de servicio y en `404.html`, y volvé a generar
 los idiomas. Eso obliga a los navegadores a bajar la versión nueva.
 
 Para probar vos mismo sin caché: modo incógnito, o agregá `?x=1` a la URL.
@@ -169,7 +181,7 @@ Cada tanto, o después de un cambio grande:
 | Vista previa al compartir | Post Inspector de LinkedIn |
 | Que la agenda bloquee bien | Reservá una cita de prueba y después cancelala |
 
-Última auditoría (25/12/2026): 10 páginas, 0 violaciones WCAG 2.1 AA
+Última auditoría (25/12/2026): 9 páginas, 0 violaciones WCAG 2.1 AA
 detectadas por axe-core, y contraste de la portada medido aparte (axe no puede
 evaluar textos sobre degradados).
 
