@@ -9,8 +9,7 @@ Sitio web de servicios de soporte técnico IT.
 
 ```
 index.html                 La PORTADA en español: contenido y estructura
-diagnostico-it/            \
-camaras-de-seguridad/       | Una página por servicio, para que Google
+diagnostico-it/            \  Una página por servicio, para que Google
 soporte-remoto/             | muestre la que coincide con cada búsqueda
 servicio-tecnico-computadoras/  /
 en/ pt/ fr/ zh/ gn/        La portada en otros idiomas (GENERADAS, no editar)
@@ -53,7 +52,7 @@ resultado en el navegador. No hace falta hacer commit para ver cómo quedó.
 
 Hay que tocarlo en estos lugares:
 
-1. `index.html` → `class="precio"` (hay 4) y el bloque `application/ld+json`
+1. `index.html` → `class="precio"` (hay 3) y el bloque `application/ld+json`
 2. La página de ese servicio → `class="precio"` y `"price"` en su `ld+json`
 3. Si cambia el detalle ("Visita de hasta 2 horas..."), también en
    `js/i18n.js` (`diag.precioDet`, `rem.precioDet`, etc.) en los 6 idiomas
@@ -124,11 +123,11 @@ y "no pasa nada", **primero sospechá de la caché, no del código**.
 Por eso los archivos se cargan así:
 
 ```html
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 ```
 
-**Cada vez que cambies el CSS o el JS, subí ese número** (`v=7`, `v=8`...) en
-`index.html`, en las 4 páginas de servicio y en `404.html`, y volvé a generar
+**Cada vez que cambies el CSS o el JS, subí ese número** (`v=8`, `v=9`...) en
+`index.html`, en las 3 páginas de servicio y en `404.html`, y volvé a generar
 los idiomas. Eso obliga a los navegadores a bajar la versión nueva.
 
 Para probar vos mismo sin caché: modo incógnito, o agregá `?x=1` a la URL.
@@ -170,7 +169,7 @@ Cada tanto, o después de un cambio grande:
 | Vista previa al compartir | Post Inspector de LinkedIn |
 | Que la agenda bloquee bien | Reservá una cita de prueba y después cancelala |
 
-Última auditoría (22/12/2026): 11 páginas, 0 violaciones WCAG 2.1 AA
+Última auditoría (25/12/2026): 10 páginas, 0 violaciones WCAG 2.1 AA
 detectadas por axe-core, y contraste de la portada medido aparte (axe no puede
 evaluar textos sobre degradados).
 
