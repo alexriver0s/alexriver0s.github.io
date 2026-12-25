@@ -23,6 +23,7 @@ og.png                     Imagen de vista previa al compartir el link
 favicon.svg                Ícono de la pestaña del navegador
 apple-touch-icon.png       Ícono al guardar la web en la pantalla de inicio
 robots.txt / sitemap.xml   Instrucciones para Google
+google11430691...html      Le prueba a Google que la web es tuya. NO borrar
 .gitignore                 Archivos que Git NUNCA debe subir
 ```
 
@@ -177,10 +178,10 @@ evaluar textos sobre degradados).
 
 ## 7. Que Google te encuentre
 
-1. **Google Search Console** (https://search.google.com/search-console):
-   agregá `https://alexriver0s.github.io/` como "Prefijo de URL", verificá con
-   la etiqueta HTML (se pega en el `<head>` de `index.html`) y enviá
-   `sitemap.xml`. Muestra qué busca la gente antes de llegar a la web.
+1. **Google Search Console** (https://search.google.com/search-console): la web
+   está registrada con tu cuenta de Google. Muestra qué busca la gente antes de
+   llegar. El archivo `google11430691daab9281.html` mantiene la verificación:
+   si lo borrás, Google deja de mostrarte los datos.
 2. **Perfil de Empresa en Google** (https://business.google.com): es lo que
    aparece en el mapa. Elegí "voy a donde está el cliente" y ocultá la
    dirección de tu casa. El nombre va sin palabras clave agregadas.
