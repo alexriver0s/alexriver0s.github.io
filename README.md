@@ -84,7 +84,7 @@ sacaron en un solo commit. Para que vuelvan, buscá su código y revertilo:
 
 ```powershell
 git log --oneline --grep="Pausar las visitas de reparacion"
-git revert CODIGO
+git revert -X ours --no-edit CODIGO
 git push
 ```
 
@@ -135,10 +135,10 @@ y "no pasa nada", **primero sospechá de la caché, no del código**.
 Por eso los archivos se cargan así:
 
 ```html
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 ```
 
-**Cada vez que cambies el CSS o el JS, subí ese número** (`v=9`, `v=10`...) en
+**Cada vez que cambies el CSS o el JS, subí ese número** (`v=10`, `v=11`...) en
 `index.html`, en las 2 páginas de servicio y en `404.html`, y volvé a generar
 los idiomas. Eso obliga a los navegadores a bajar la versión nueva.
 

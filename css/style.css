@@ -348,6 +348,16 @@ a { color: inherit; }
   border-radius: 999px;
 }
 
+.tarjeta-icono {
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: #e0f2fe;
+  color: var(--acento-oscuro);
+}
+
 .tarjeta h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--azul-profundo); }
 
 /* Bloque de precio: margin-top auto lo empuja al pie de la tarjeta,
@@ -380,7 +390,7 @@ a { color: inherit; }
 
 .tarjeta-texto { color: var(--texto-suave); margin-bottom: 20px; }
 
-.tarjeta-lista { list-style: none; margin-bottom: 4px; }
+.tarjeta-lista { list-style: none; margin-bottom: 20px; }
 .tarjeta-lista li {
   position: relative;
   padding-left: 26px;
@@ -412,7 +422,15 @@ a { color: inherit; }
   gap: 28px;
   list-style: none;
 }
-.paso { padding-top: 8px; }
+.paso { position: relative; padding-top: 8px; }
+
+/* Línea que une cada número con el siguiente */
+.paso:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 30px; left: 58px; right: -14px;
+  border-top: 2px dashed rgba(125, 211, 252, 0.4);
+}
 .paso-numero {
   display: flex;
   align-items: center;
@@ -637,6 +655,49 @@ a { color: inherit; }
 }
 .servicio-cuerpo .servicio-precio p { margin-bottom: 4px; }
 .servicio-precio .btn { margin-top: 18px; }
+
+/* Muestra del informe de diagnóstico (datos inventados) */
+.informe {
+  margin: 24px 0 8px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-top: 6px solid var(--acento);
+  border-radius: 12px;
+  box-shadow: var(--sombra-alta);
+  overflow: hidden;
+}
+.informe-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 22px 26px 18px;
+}
+.servicio-cuerpo .informe-titulo { margin: 0; font-weight: 700; font-size: 1.12rem; color: var(--azul-profundo); }
+.servicio-cuerpo .informe-sub { margin: 0; font-size: 0.88rem; color: var(--texto-suave); }
+.informe-sello {
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--acento-oscuro);
+  border: 1px solid currentColor; border-radius: 999px; padding: 4px 12px;
+}
+.informe-lista { list-style: none; }
+.informe-lista li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 4px 16px;
+  align-items: start;
+  padding: 16px 26px;
+  border-top: 1px solid var(--borde);
+}
+.informe-lista strong { display: block; color: var(--azul-profundo); font-size: 0.98rem; }
+.informe-lista span.accion { color: var(--texto-suave); font-size: 0.93rem; }
+.prioridad { justify-self: start; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.prioridad-alta  { background: #fee2e2; color: #991b1b; }
+.prioridad-media { background: #fef3c7; color: #854d0e; }
+.prioridad-baja  { background: #dcfce7; color: #166534; }
+.servicio-cuerpo .informe-nota { font-size: 0.88rem; color: var(--texto-suave); }
+
 .servicio-otros { list-style: none; }
 .servicio-otros li { padding: 6px 0; }
 
@@ -685,6 +746,18 @@ a { color: inherit; }
     pointer-events: none;   /* no intercepta toques del usuario */
   }
   .hero-visual svg { max-width: 460px; }
+  .nodo-texto { display: none; }   /* de fondo, las palabras se pisaban con el título */
+
+  /* Pasos en una columna: la línea baja en vez de ir al costado */
+  .pasos { grid-template-columns: 1fr; gap: 32px; }
+  .paso { padding: 0 0 0 64px; }
+  .paso-numero { position: absolute; left: 0; top: 0; }
+  .paso h3 { padding-top: 8px; }
+  .paso:not(:last-child)::before {
+    top: 54px; bottom: -22px; left: 21px; right: auto;
+    border-top: 0;
+    border-left: 2px dashed rgba(125, 211, 252, 0.4);
+  }
 }
 
 @media (max-width: 860px) {
@@ -720,6 +793,8 @@ a { color: inherit; }
   .agenda-marco iframe { height: 660px; }
   .agenda-tipo { font-size: 0.86rem; padding: 10px 16px; }
   .pie-inner { flex-direction: column; }
+  .informe-lista li { grid-template-columns: 1fr; padding: 16px 20px; }
+  .informe-cabeza { padding: 20px 20px 16px; }
 }
 
 /* Respeta a quien pidió menos animación en su sistema */
